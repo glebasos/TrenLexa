@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://Models/Weapons/WeaponData.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+WeaponName = "Rifle"
+Type = 1
+Mode = 1
+BurstCount = 3
+Damage = 25.0
+FireRate = 600.0
+Range = 200.0
+PelletsPerShot = 1
+MagazineSize = 30
+MaxReserveAmmo = 120
+ReloadTime = 2.2
+HipSpread = 2.5
+AdsSpread = 0.4
+MoveSpreadMultiplier = 1.5
+RecoilVertical = 0.3
+RecoilHorizontal = 0.1
+RecoilRecovery = 5.0
+AdsFov = 55.0
+AdsSpeed = 8.0
+AdsSpeedMultiplier = 0.6

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FuncGodotMapSettings" format=3 uid="uid://cmvk5fvvcuv5s"]
+
+[ext_resource type="Material" uid="uid://cvex6toty8yn7" path="res://addons/func_godot/textures/default_material.tres" id="1_p0js5"]
+[ext_resource type="Resource" uid="uid://hjqpb7d8xree" path="res://Trenchbroom/trb_fgd.tres" id="2_p0js5"]
+[ext_resource type="Script" uid="uid://38q6k0ctahjn" path="res://addons/func_godot/src/map/func_godot_map_settings.gd" id="3_5d300"]
+[ext_resource type="Script" uid="uid://cij36hpqc46c" path="res://addons/func_godot/src/import/quake_wad_file.gd" id="4_yfmaa"]
+
+[resource]
+script = ExtResource("3_5d300")
+entity_fgd = ExtResource("2_p0js5")
+base_texture_dir = "res://Trenchbroom/Textures"
+metadata/_custom_type_script = "uid://38q6k0ctahjn"

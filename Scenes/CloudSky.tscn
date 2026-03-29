@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://qfal7hrwgihd"]
+
+[sub_resource type="Shader" id="Shader_sfi2o"]
+code = "
+// NOTE: Shader automatically converted from Godot Engine 4.6.1.stable.mono's ProceduralSkyMaterial.
+
+shader_type sky;
+render_mode use_debanding;
+
+uniform vec4 sky_top_color : source_color = vec4(0.385, 0.454, 0.55, 1.0);
+uniform vec4 sky_horizon_color : source_color = vec4(0.646, 0.656, 0.67, 1.0);
+uniform float inv_sky_curve : hint_range(1, 100) = 4.0;
+uniform vec4 ground_bottom_color : source_color = vec4(0.2, 0.169, 0.133, 1.0);
+uniform vec4 ground_horizon_color : source_color = vec4(0.646, 0.656, 0.67, 1.0);
+uniform float inv_ground_curve : hint_range(1, 100) = 30.0;
+uniform float sun_angle_max = 0.877;
+uniform float inv_sun_curve : hint_range(1, 100) = 22.78;
+uniform float exposure : hint_range(0, 128) = 1.0;
+
+uniform sampler2D sky_cover : filter_linear, source_color, hint_default_black;
+uniform vec4 sky_cover_modulate : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+
+uniform sampler2D cloud_texture : filter_linear;
+uniform sampler2D cloud_texture2 : filter_linear;
+uniform vec2 cloud_direction = vec2(1.0, 0.0);
+uniform vec2 cloud_direction2 = vec2(0.5, 0.5);
+uniform vec2 cloud_scale = vec2(0.5, 0.5);
+uniform float cloud_distance : hint_range(0.0, 1.0) = 0.3;
+uniform float cloud_speed : hint_range(0.0, 10.0) = 1.0;
+uniform float cloud_speed2 : hint_range(0.0, 10.0) = 0.8;
+uniform float cloud_intensity : hint_range(0.0, 1.0) = 0.5;
+
+void sky() {
+	float v_angle = clamp(EYEDIR.y, -1.0, 1.0);
+	vec3 sky = mix(sky_top_color.rgb, sky_horizon_color.rgb, clamp(pow(1.0 - v_angle, inv_sky_curve), 0.0, 1.0));
+
+	if (LIGHT0_ENABLED) {
+		float sun_angle = dot(LIGHT0_DIRECTION, EYEDIR);
+		float sun_size = cos(LIGHT0_SIZE);
+		if (sun_angle > sun_size) {
+			sky = LIGHT0_COLOR * LIGHT0_ENERGY;
+		} else if (sun_angle > sun_angle_max) {
+			float c2 = (sun_size - sun_angle) / (sun_size - sun_angle_max);
+			sky = mix(sky, LIGHT0_COLOR * LIGHT0_ENERGY, clamp(pow(1.0 - c2, inv_sun_curve), 0.0, 1.0));
+		}
+	}
+
+	if (LIGHT1_ENABLED) {
+		float sun_angle = dot(LIGHT1_DIRECTION, EYEDIR);
+		float sun_size = cos(LIGHT1_SIZE);
+		if (sun_angle > sun_size) {
+			sky = LIGHT1_COLOR * LIGHT1_ENERGY;
+		} else if (sun_angle > sun_angle_max) {
+			float c2 = (sun_size - sun_angle) / (sun_size - sun_angle_max);
+			sky = mix(sky, LIGHT1_COLOR * LIGHT1_ENERGY, clamp(pow(1.0 - c2, inv_sun_curve), 0.0, 1.0));
+		}
+	}
+
+	if (LIGHT2_ENABLED) {
+		float sun_angle = dot(LIGHT2_DIRECTION, EYEDIR);
+		float sun_size = cos(LIGHT2_SIZE);
+		if (sun_angle > sun_size) {
+			sky = LIGHT2_COLOR * LIGHT2_ENERGY;
+		} else if (sun_angle > sun_angle_max) {
+			float c2 = (sun_size - sun_angle) / (sun_size - sun_angle_max);
+			sky = mix(sky, LIGHT2_COLOR * LIGHT2_ENERGY, clamp(pow(1.0 - c2, inv_sun_curve), 0.0, 1.0));
+		}
+	}
+
+	if (LIGHT3_ENABLED) {
+		float sun_angle = dot(LIGHT3_DIRECTION, EYEDIR);
+		float sun_size = cos(LIGHT3_SIZE);
+		if (sun_angle > sun_size) {
+			sky = LIGHT3_COLOR * LIGHT3_ENERGY;
+		} else if (sun_angle > sun_angle_max) {
+			float c2 = (sun_size - sun_angle) / (sun_size - sun_angle_max);
+			sky = mix(sky, LIGHT3_COLOR * LIGHT3_ENERGY, clamp(pow(1.0 - c2, inv_sun_curve), 0.0, 1.0));
+		}
+	}
+
+	if (EYEDIR.y > 0.0) {
+		vec2 sky_uv = EYEDIR.xz / EYEDIR.y;
+
+		float cloud1 = texture(cloud_texture, sky_uv * cloud_scale + TIME * cloud_direction * cloud_speed * 0.01).r;
+		float cloud2 = texture(cloud_texture2, sky_uv * cloud_scale + TIME * cloud_direction2 * cloud_speed2 * 0.01).r;
+
+		float clouds = clamp(cloud1 - cloud2 * 0.5, 0.0, 1.0);
+
+		float horizon_fade = smoothstep(0.0, cloud_distance, EYEDIR.y);
+		clouds *= horizon_fade * cloud_intensity;
+
+		sky = mix(sky, vec3(1.0), clouds);
+	}
+	
+	vec3 ground = mix(ground_bottom_color.rgb, ground_horizon_color.rgb, clamp(pow(1.0 + v_angle, inv_ground_curve), 0.0, 1.0));
+
+	COLOR = mix(ground, sky, step(0.0, EYEDIR.y)) * exposure;
+}
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sfi2o"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hsv36"]
+width = 1024
+height = 1024
+noise = SubResource("FastNoiseLite_sfi2o")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_72scd"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_n3stu"]
+width = 1024
+height = 1024
+noise = SubResource("FastNoiseLite_72scd")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hsv36"]
+shader = SubResource("Shader_sfi2o")
+shader_parameter/sky_top_color = Color(0.192157, 0.282353, 0.509804, 1)
+shader_parameter/sky_horizon_color = Color(0.505882, 0.615686, 0.709804, 1)
+shader_parameter/inv_sky_curve = 3.999999841054287
+shader_parameter/ground_bottom_color = Color(0.211765, 0.313726, 0.552941, 1)
+shader_parameter/ground_horizon_color = Color(0.505882, 0.615686, 0.709804, 1)
+shader_parameter/inv_ground_curve = 4.61538478467592
+shader_parameter/sun_angle_max = 0.8660254
+shader_parameter/inv_sun_curve = 22.782017
+shader_parameter/exposure = 1.0
+shader_parameter/sky_cover_modulate = Color(1, 1, 1, 1)
+shader_parameter/cloud_texture = SubResource("NoiseTexture2D_hsv36")
+shader_parameter/cloud_texture2 = SubResource("NoiseTexture2D_n3stu")
+shader_parameter/cloud_direction = Vector2(1, 0.2)
+shader_parameter/cloud_direction2 = Vector2(0.5, 0.5)
+shader_parameter/cloud_scale = Vector2(0.1, 0.1)
+shader_parameter/cloud_distance = 0.2310000109725
+shader_parameter/cloud_speed = 0.50000002375
+shader_parameter/cloud_speed2 = 0.350000016625
+shader_parameter/cloud_intensity = 0.13600000646
+
+[sub_resource type="Sky" id="Sky_srg7c"]
+sky_material = SubResource("ShaderMaterial_hsv36")
+
+[sub_resource type="Environment" id="Environment_hsv36"]
+background_mode = 2
+sky = SubResource("Sky_srg7c")
+ambient_light_source = 3
+ambient_light_color = Color(0.55, 0.55, 0.55, 1)
+ambient_light_sky_contribution = 0.3
+tonemap_mode = 3
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_72scd"]
+
+[node name="Node3D" type="Node3D" unique_id=1478245771]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=57444740]
+environment = SubResource("Environment_hsv36")
+camera_attributes = SubResource("CameraAttributesPractical_72scd")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=839723779]
+transform = Transform3D(-0.86602384, -0.43301564, 0.2500005, 0, 0.49999815, 0.8660265, -0.50000286, 0.7499995, -0.4330103, 0, 0, 0)
+layers = 3
+shadow_enabled = true
+shadow_blur = 2.0
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 256.0

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDFile" format=3 uid="uid://hjqpb7d8xree"]
+
+[ext_resource type="Resource" uid="uid://crgpdahjaj" path="res://addons/func_godot/fgd/func_godot_fgd.tres" id="1_0lede"]
+[ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="1_lysro"]
+
+[resource]
+script = ExtResource("1_lysro")
+fgd_name = "TrenLexa"
+base_fgd_files = Array[Resource]([ExtResource("1_0lede")])
+metadata/_custom_type_script = "uid://drlmgulwbjwqu"

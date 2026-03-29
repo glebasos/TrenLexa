@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://Models/Weapons/WeaponData.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+WeaponName = "Shotgun"
+Type = 2
+Mode = 0
+BurstCount = 1
+Damage = 15.0
+FireRate = 80.0
+Range = 50.0
+PelletsPerShot = 8
+MagazineSize = 6
+MaxReserveAmmo = 30
+ReloadTime = 3.0
+HipSpread = 5.0
+AdsSpread = 3.0
+MoveSpreadMultiplier = 1.2
+RecoilVertical = 1.2
+RecoilHorizontal = 0.4
+RecoilRecovery = 3.0
+AdsFov = 60.0
+AdsSpeed = 6.0
+AdsSpeedMultiplier = 0.5

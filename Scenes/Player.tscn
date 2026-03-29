@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cubao6ii15uoq"]
+
+[ext_resource type="Script" uid="uid://m8rlu6rg4p72" path="res://Models/Player.cs" id="1_rpqav"]
+[ext_resource type="Script" uid="uid://c4k7frlqe0ej8" path="res://Models/Crosshair.cs" id="2_cross"]
+[ext_resource type="Script" uid="uid://caqq4njq8fnjn" path="res://Models/Weapons/WeaponData.cs" id="3_5ixxa"]
+[ext_resource type="Script" uid="uid://bcurwbhujuhrh" path="res://Models/Weapons/WeaponManager.cs" id="3_wm"]
+[ext_resource type="Resource" uid="uid://du147vyoyxou6" path="res://Resources/Weapons/Pistol.tres" id="4_nn08x"]
+[ext_resource type="Resource" path="res://Resources/Weapons/Rifle.tres" id="5_52ee3"]
+[ext_resource type="Resource" path="res://Resources/Weapons/Shotgun.tres" id="6_bhhdu"]
+[ext_resource type="PackedScene" uid="uid://cu6mwfjwsm8no" path="res://Scenes/HealthComponent.tscn" id="8_bhhdu"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_rpqav"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qbkls"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1727079100 groups=["Player"]]
+script = ExtResource("1_rpqav")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1714964499]
+mesh = SubResource("CapsuleMesh_rpqav")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1482636734]
+shape = SubResource("CapsuleShape3D_qbkls")
+
+[node name="Head" type="Node3D" parent="." unique_id=1441147198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=991169867]
+current = true
+fov = 90.0
+
+[node name="WeaponManager" type="Node3D" parent="Head/Camera3D" unique_id=2046738635]
+script = ExtResource("3_wm")
+StartingWeapons = Array[ExtResource("3_5ixxa")]([ExtResource("4_nn08x"), ExtResource("5_52ee3"), ExtResource("6_bhhdu")])
+SwayAmount = 0.01
+SwayRotationAmount = 0.1
+AdsSwayScale = 0.0
+BobFrequency = 2.0
+BobAmplitude = 0.003
+AdsBobScale = 0.1
+
+[node name="CeilingCheck" type="RayCast3D" parent="." unique_id=293421691]
+target_position = Vector3(0, 1, 0)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=424423511]
+
+[node name="Crosshair" type="Control" parent="HUD" unique_id=182347555]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_cross")
+SprintSpread = 50.0
+
+[node name="HealthComponent" parent="." unique_id=659716065 instance=ExtResource("8_bhhdu")]

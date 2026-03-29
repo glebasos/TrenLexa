@@ -1,0 +1,53 @@
+[gd_scene format=4 uid="uid://dvtpdxvqc2cpf"]
+
+[ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="1_kln2b"]
+[ext_resource type="Resource" uid="uid://cmvk5fvvcuv5s" path="res://Trenchbroom/map_settings.tres" id="2_kln2b"]
+[ext_resource type="Material" uid="uid://myhuaq23xhoj" path="res://Trenchbroom/Textures/texture.tres" id="3_rgh2o"]
+[ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="4_rgh2o"]
+[ext_resource type="Script" uid="uid://chavjye0vpieu" path="res://Models/FPS.gd" id="5_pbw6q"]
+[ext_resource type="PackedScene" path="res://Scenes/CloudSky.tscn" id="6_v1gob"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_pbw6q"]
+_surfaces = [{
+"aabb": AABB(-13.5, -0.5, -16, 25, 1, 25),
+"attribute_data": PackedByteArray("AABYQAAAAD4AACjAAAAAPgAAKMAAAAC+AABYQAAAAL4AABDAAAAAvgAAeEAAAAC+AAB4QAAAAD4AABDAAAAAPgAACMAAAEhAAAAQwAAAOMAAAHhAAAAowAAAgEAAAFhAAAAIQAAASEAAAIDAAABYQAAAeMAAACjAAAAQQAAAOMAAAAhAAAAAPgAAgMAAAAA+AACAwAAAAL4AAAhAAAAAvgAASMAAAAC+AAA4QAAAAL4AADhAAAAAPgAASMAAAAA+"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": ExtResource("3_rgh2o"),
+"name": "texture",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AABYwQAAAL8AAIDBAAAoQQAAAL8AAHjBAAAoQQAAAD8AAHjBAABYwQAAAD8AAIDBAAA4QQAAAD8AABBBAAAoQQAAAD8AAHjBAAAoQQAAAL8AAHjBAAA4QQAAAL8AABBBAABIwQAAAL8AAAhBAAA4QQAAAL8AABBBAAAoQQAAAL8AAHjBAABYwQAAAL8AAIDBAABIwQAAAD8AAAhBAABYwQAAAD8AAIDBAAAoQQAAAD8AAHjBAAA4QQAAAD8AABBBAABIwQAAAL8AAAhBAABYwQAAAL8AAIDBAABYwQAAAD8AAIDBAABIwQAAAD8AAAhBAABIwQAAAD8AAAhBAAA4QQAAAD8AABBBAAA4QQAAAL8AABBBAABIwQAAAL8AAAhB//9i/QAA/7///2L9AAD/v///Yv0AAP+///9i/QAA/7///wSF////////BIX///////8Ehf///////wSF//////9/AAD//////38AAP//////fwAA//////9/AAD//////3////9//7//f////3//v/9/////f/+//3////9//78EBf9//3//vwQF/3//f/+/BAX/f/9//78EBf9//3//v2J9/3////+/Yn3/f////79iff9/////v2J9/3////+/")
+}]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_v1gob"]
+points = PackedVector3Array(-12.5, 0.5, 8.5, -12.5, -0.5, 8.5, 11.499999, 0.5, 8.999999, 11.499999, -0.5, 8.999999, -13.5, 0.5, -15.999999, -13.5, -0.5, -15.999999, 10.499999, 0.5, -15.5, 10.499999, -0.5, -15.5)
+
+[node name="Main" type="Node3D" unique_id=1789909286]
+
+[node name="FuncGodotMap" type="Node3D" parent="." unique_id=216705832]
+script = ExtResource("1_kln2b")
+local_map_file = "uid://dxycipheqig16"
+map_settings = ExtResource("2_kln2b")
+metadata/_custom_type_script = "uid://cwu5cf7a0awcd"
+
+[node name="entity_0_worldspawn" type="StaticBody3D" parent="FuncGodotMap" unique_id=1166716398]
+collision_mask = 0
+
+[node name="entity_0_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1353919549]
+mesh = SubResource("ArrayMesh_pbw6q")
+
+[node name="entity_0_brush_0_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1458421950]
+shape = SubResource("ConvexPolygonShape3D_v1gob")
+
+[node name="Player" parent="." unique_id=1727079100 instance=ExtResource("4_rgh2o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9523664, 0)
+
+[node name="FPS" type="Label" parent="." unique_id=793834934]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("5_pbw6q")
+
+[node name="Node3D" parent="." unique_id=1478245771 instance=ExtResource("6_v1gob")]

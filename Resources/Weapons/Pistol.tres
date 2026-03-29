@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://du147vyoyxou6"]
+
+[ext_resource type="Script" uid="uid://caqq4njq8fnjn" path="res://Models/Weapons/WeaponData.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://c4ahr00ilwom1" path="res://Scenes/Weapons/Pistol.tscn" id="1_uuj3x"]
+
+[resource]
+script = ExtResource("1")
+WeaponName = "Pistol"
+Type = 0
+WeaponScene = ExtResource("1_uuj3x")
+ViewmodelPosition = Vector3(0.108, -0.14, -0.279)
+ViewmodelRotation = Vector3(0, 180, 0)
+Mode = 0
+Damage = 30.0
+FireRate = 100.0
+Range = 100.0
+MagazineSize = 15
+MaxReserveAmmo = 60
+ReloadTime = 1.5
+HipSpread = 1.5
+AdsSpread = 0.2
+MoveSpreadMultiplier = 1.3
+RecoilVertical = -0.4
+RecoilHorizontal = 0.15
+RecoilRecovery = 6.0
+AdsPosition = Vector3(0, -0.092, -0.15)
+AdsRotation = Vector3(0, 180, 0)
+AdsSpeed = 12.0
+AdsSpeedMultiplier = 0.75
